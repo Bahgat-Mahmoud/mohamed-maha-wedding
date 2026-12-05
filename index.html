@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دعوة زفاف محمد & مها | ٢٤ ديسمبر ٢٠٢٦</title>
+    
+    <!-- خطوط عربية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- ملف التنسيق -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+    <!-- زر التحكم في الموسيقى -->
+    <button id="audioToggle" class="audio-btn" title="تشغيل / إيقاف الصوت" aria-label="الصوت">
+        <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="iconSoundOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- ================= شاشة الظرف الافتتاحية ================= -->
+    <div id="envelope-screen" onclick="openInvitation()">
+        <div class="embossed-pattern"></div>
+        <div class="light-burst"></div>
+
+        <div class="envelope-wrapper" id="envelopeBox">
+            <svg class="floral-relief floral-top" viewBox="0 0 200 200">
+                <g fill="none" stroke="#c5a467" stroke-width="2.5">
+                    <circle cx="100" cy="65" r="22"/>
+                    <circle cx="100" cy="65" r="10"/>
+                    <path d="M100 43 C90 20, 110 20, 100 43 Z"/>
+                    <path d="M78 65 C55 55, 55 75, 78 65 Z"/>
+                    <path d="M122 65 C145 55, 145 75, 122 65 Z"/>
+                    <path d="M84 82 C65 100, 80 112, 84 82 Z"/>
+                    <path d="M116 82 C135 100, 120 112, 116 82 Z"/>
+                    <path d="M45 95 Q100 60 155 95" stroke-width="1.5"/>
+                </g>
+            </svg>
+
+            <svg class="floral-relief floral-bottom" viewBox="0 0 200 200">
+                <g fill="none" stroke="#c5a467" stroke-width="2.5">
+                    <circle cx="100" cy="65" r="22"/>
+                    <circle cx="100" cy="65" r="10"/>
+                    <path d="M100 43 C90 20, 110 20, 100 43 Z"/>
+                    <path d="M78 65 C55 55, 55 75, 78 65 Z"/>
+                    <path d="M122 65 C145 55, 145 75, 122 65 Z"/>
+                    <path d="M45 95 Q100 60 155 95" stroke-width="1.5"/>
+                </g>
+            </svg>
+
+            <div class="envelope-sides"></div>
+            <div class="envelope-flap-top"></div>
+            <div class="envelope-flap-bottom"></div>
+
+            <div class="wax-seal">
+                <div class="wax-seal-inner">
+                    بِسْمِ اللَّهِ<br>الرَّحْمَنِ الرَّحِيمِ
+                </div>
+            </div>
+
+            <div class="open-prompt">
+                <span class="open-arrow">⌃</span>
+                <span>اضغط لفتح الدعوة</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= محتوى الدعوة الرئيسي ================= -->
+    <main class="invitation-wrapper">
+
+        <!-- 1. بطاقة العروسين والصورة -->
+        <section class="hero-card">
+            <div class="hero-frame"></div>
+
+            <div class="quran-header">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+
+            <div class="couple-portrait-zone">
+                <span class="initial-letter">م</span>
+                <div class="oval-gold-frame">
+                    <div class="portrait-inner">
+                        <img src="couple.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'" alt="محمد ومها">
+                    </div>
+                </div>
+                <span class="initial-letter">م</span>
+            </div>
+
+            <div>
+                <h1 class="english-names">Mohamed &amp; Maha</h1>
+                <div class="hero-date-row">
+                    <span>24</span>
+                    <span class="dot">•</span>
+                    <span>ديسمبر</span>
+                    <span class="dot">•</span>
+                    <span>2026</span>
+                </div>
+                <div class="hero-day-line">
+                    <span class="line"></span>
+                    <span>الخميس — بعد صلاة العشاء</span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <div class="scroll-down-hint" onclick="scrollToNext()">
+                <span>مرر للأسفل</span>
+                <div class="scroll-circle">⌄</div>
+            </div>
+        </section>
+
+        <!-- 2. الآية الكريمة وتفاصيل الدعوة -->
+        <section class="section-block verse-section" id="detailsSection">
+            <div class="hearts-row">♡ ♢ ♡</div>
+            <div class="quran-label">قال تعالى</div>
+            <p class="quran-verse">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+                <br>
+                وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+            </p>
+            <div class="sadaqa">صدق الله العظيم</div>
+
+            <p class="invitation-body">
+                على ضفاف الفرح، وتحت ظلال المودّة والرحمة،
+                وبقلوب تفيض حمدًا لله وشكرًا على تمام نعمته،
+                يتشرّف كلٌّ من
+            </p>
+
+            <div class="couple-ar-names">
+                <div class="person-box">
+                    <small>العريس</small>
+                    <strong>محمد</strong>
+                </div>
+                <div class="heart-sep">♥</div>
+                <div class="person-box">
+                    <small>العروسة</small>
+                    <strong>مها</strong>
+                </div>
+            </div>
+
+            <p class="invitation-body invite-subtext">
+                بدعوتكم لمشاركتهم فرحة العمر وحفل زفافهم،
+                لتكتمل بهجة الليلة بحضوركم الكريم
+            </p>
+
+            <div class="full-date-banner">الخميس ٢٤ ديسمبر ٢٠٢٦</div>
+            <div class="time-note">الحضور بعد صلاة العشاء مباشرة</div>
+        </section>
+
+        <!-- 3. العد التنازلي -->
+        <section class="section-block countdown-section">
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <p class="section-subtitle countdown-title">وموعد فرحتنا يقترب...</p>
+
+            <div class="countdown-grid">
+                <div class="count-box">
+                    <span class="count-num" id="days">00</span>
+                    <span class="count-label">يوم</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-num" id="hours">00</span>
+                    <span class="count-label">ساعة</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-num" id="minutes">00</span>
+                    <span class="count-label">دقيقة</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-num" id="seconds">00</span>
+                    <span class="count-label">ثانية</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. كود اللبس -->
+        <section class="section-block dresscode-section">
+            <span class="en-tag">DRESS CODE</span>
+            <h2 class="section-title-ruqaa">إطلالتكم تهمنا</h2>
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <p class="section-subtitle">
+                لنجعل هذه الليلة أكثر جمالًا وأناقة،
+                <br>
+                يسعدنا حضوركم بأجمل إطلالاتكم
+            </p>
+
+            <div class="dress-cards">
+                <div class="dress-card">
+                    <div class="dress-icon-ring">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#2c241e">
+                            <circle cx="12" cy="4.5" r="2.2"/>
+                            <path d="M9 8.5h6a1.5 1.5 0 0 1 1.5 1.5v5.5h-2v6h-5v-6h-2V10A1.5 1.5 0 0 1 9 8.5z"/>
+                        </svg>
+                    </div>
+                    <span class="dress-en">MEN</span>
+                    <strong class="dress-color-name" style="color: #2c241e;">أسود / كحلي</strong>
+                    <p class="dress-desc">أناقة كلاسيكية تليق برقي المناسبة</p>
+                    <div class="color-pill" style="background: #2c241e;"></div>
+                </div>
+
+                <div class="dress-card">
+                    <div class="dress-icon-ring">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#7a1c28">
+                            <circle cx="12" cy="4.5" r="2.2"/>
+                            <path d="M9.5 8.5h5l2.2 8.5H14v4.5h-4V17H7.3L9.5 8.5z"/>
+                        </svg>
+                    </div>
+                    <span class="dress-en">WOMEN</span>
+                    <strong class="dress-color-name" style="color: #7a1c28;">برجاندي / ذهبي</strong>
+                    <p class="dress-desc">لمسة أنيقة وراقية تليق بجمال هذه الليلة</p>
+                    <div class="color-pill" style="background: #7a1c28;"></div>
+                </div>
+            </div>
+
+            <p class="section-subtitle dress-closing">
+                حضوركم هو اللمسة الأجمل في ليلتنا وننتظر إطلالاتكم بكل حب 🤍
+            </p>
+        </section>
+
+        <!-- 5. الموقع والخريطة -->
+        <section class="section-block location-section">
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <h2 class="section-title-ruqaa">الموقع</h2>
+            <p class="section-subtitle">نلتقي هنا لنشارككم فرحتنا</p>
+
+            <h3 class="venue-name-ar">نادي الشرطة بالزقازيق</h3>
+            <div class="venue-name-en">POLICE CLUB — ZAGAZIG</div>
+
+            <div class="venue-photo-card">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80" alt="قاعة الحفل">
+            </div>
+
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <h3 class="section-title-ruqaa venue-subhead">نلتقي هنا</h3>
+            <p class="section-subtitle map-sub">للوصول إلى نادي الشرطة بالزقازيق بسهولة</p>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=نادي+الشرطة+بالزقازيق" target="_blank" rel="noopener" class="map-btn">
+                <span>📍</span>
+                <span>فتح الموقع على الخريطة</span>
+            </a>
+
+            <div class="map-embed-box">
+                <iframe 
+                    loading="lazy" 
+                    allowfullscreen 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+            </div>
+
+            <p class="section-subtitle no-margin">في انتظاركم بكل حب</p>
+        </section>
+
+        <!-- 6. نموذج تأكيد الحضور وترك رسالة -->
+        <section class="section-block guestbook-section">
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <span class="quran-label">من القلب إلى القلب</span>
+            <h2 class="section-title-ruqaa">اتركوا لنا كلمة</h2>
+            <p class="section-subtitle">كلماتكم الجميلة ستبقى ذكرى مميزة من يومنا</p>
+
+            <div class="form-card">
+                <div class="form-top-badge">✦</div>
+
+                <form id="rsvpForm">
+                    <div class="field-group">
+                        <label for="guestName">الاسم الكريم</label>
+                        <input type="text" id="guestName" name="الاسم" placeholder="اكتب اسمك هنا..." required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="guestMessage">رسالتكم</label>
+                        <textarea id="guestMessage" name="الرسالة" placeholder="اكتبوا لنا كلمة من القلب وتأكيد حضوركم..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">إرسال</button>
+
+                    <div id="formStatus" class="status-msg"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- التذييل -->
+        <footer>
+            <div class="divider-ornament footer-ornament">
+                <span class="line"></span>
+                <span class="diamond">♥</span>
+                <span class="line"></span>
+            </div>
+            <div class="footer-names">محمد &amp; مها</div>
+            <p class="footer-note">وجودكم وكلماتكم أجمل ما يكمل فرحتنا</p>
+        </footer>
+
+    </main>
+
+    <!-- ملفات الجافاسكريبت بالترتيب -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
