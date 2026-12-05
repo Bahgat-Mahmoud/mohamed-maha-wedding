@@ -145,13 +145,13 @@
 
             <div class="couple-ar-names">
                 <div class="person-box">
-                    <small>العروسة</small>
-                    <strong>مها</strong>
+                    <small>العريس</small>
+                    <strong>محمد</strong>
                 </div>
                 <div class="heart-sep">♥</div>
                 <div class="person-box">
-                    <small>العريس</small>
-                    <strong>محمد</strong>
+                    <small>العروسه</small>
+                    <strong>مها</strong>
                 </div>
             </div>
 
@@ -192,8 +192,8 @@
                 </div>
             </div>
         </section>
-
-        <!-- 4. كود اللبس -->
+<!--
+        
         <section class="section-block dresscode-section">
             <span class="en-tag">DRESS CODE</span>
             <h2 class="section-title-ruqaa">إطلالتكم تهمنا</h2>
@@ -240,7 +240,7 @@
                 حضوركم هو اللمسة الأجمل في ليلتنا وننتظر إطلالاتكم بكل حب 🤍
             </p>
         </section>
-
+    -->
         <!-- 5. الموقع والخريطة -->
         <section class="section-block location-section">
             <div class="divider-ornament">
@@ -272,9 +272,9 @@
             </a>
 
             <div class="map-embed-box">
-                <iframe 
-                    loading="lazy" 
-                    allowfullscreen 
+                <iframe
+                    loading="lazy"
+                    allowfullscreen
                     referrerpolicy="no-referrer-when-downgrade"
                     src="https://maps.google.com/maps?q=%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82&t=&z=15&ie=UTF8&iwloc=&output=embed">
                 </iframe>
@@ -322,7 +322,7 @@
                 <span class="diamond">♥</span>
                 <span class="line"></span>
             </div>
-            <div class="footer-names">Maha &amp; Mohamed</div>
+            <div class="footer-names">Mohamed &amp; Maha</div>
             <p class="footer-note">وجودكم وكلماتكم أجمل ما يكمل فرحتنا</p>
         </footer>
 
@@ -331,5 +331,48 @@
     <!-- ملفات الجافاسكريبت بالترتيب -->
     <script src="config.js"></script>
     <script src="app.js"></script>
+    <script>
+        (function () {
+            function stopMusicOnExit() {
+                try {
+                    if (typeof isPlaying !== 'undefined') {
+                        isPlaying = false;
+                    }
+                    if (typeof melodyTimer !== 'undefined' && melodyTimer) {
+                        clearInterval(melodyTimer);
+                        melodyTimer = null;
+                    }
+                    if (typeof audioCtx !== 'undefined' && audioCtx && typeof audioCtx.suspend === 'function') {
+                        audioCtx.suspend().catch(function () {});
+                    }
+                } catch (e) {}
+
+                document.querySelectorAll('audio').forEach(function (audioEl) {
+                    audioEl.pause();
+                    audioEl.currentTime = 0;
+                });
+
+                if (typeof updateAudioIcon === 'function') {
+                    try {
+                        updateAudioIcon();
+                        return;
+                    } catch (e) {}
+                }
+
+                const soundOn = document.getElementById('iconSoundOn');
+                const soundOff = document.getElementById('iconSoundOff');
+                if (soundOn) soundOn.style.display = 'none';
+                if (soundOff) soundOff.style.display = 'block';
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    stopMusicOnExit();
+                }
+            });
+
+            window.addEventListener('pagehide', stopMusicOnExit);
+        })();
+    </script>
 </body>
 </html>
