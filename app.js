@@ -1,4 +1,4 @@
-/* ================= 1. الصوت الهادئ المدمج (Web Audio API) ================= */
+/* ================= 1. الصوت الهادئ المدمج ================= */
 let audioCtx = null;
 let isPlaying = false;
 let melodyTimer = null;
@@ -40,7 +40,7 @@ function startSoftMusic() {
         playNote();
         melodyTimer = setInterval(playNote, WEDDING_CONFIG.musicNoteIntervalMs);
     } catch (e) {
-        console.log('Audio blocked or unsupported');
+        console.log('Audio blocked');
     }
 }
 
@@ -59,25 +59,25 @@ document.getElementById('audioToggle').addEventListener('click', () => {
     updateAudioIcon();
 });
 
-/* ================= 2. فتح الظرف والتمرير التلقائي الهادئ ================= */
+/* ================= 2. فتح الظرف والتمرير السلس بدون تعليق الموبايل ================= */
 let autoScrollActive = false;
 
 function createSparkles() {
     const screen = document.getElementById('envelope-screen');
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 20; i++) {
         const sp = document.createElement('div');
         sp.className = 'sparkle';
-        const angle = (Math.PI * 2 * i) / 24;
-        const dist = 60 + Math.random() * 180;
+        const angle = (Math.PI * 2 * i) / 20;
+        const dist = 60 + Math.random() * 160;
         sp.style.left = '50%';
         sp.style.top = '50%';
-        sp.style.transition = 'transform 1.4s ease-out, opacity 1.4s ease-out';
+        sp.style.transition = 'transform 1.3s ease-out, opacity 1.3s ease-out';
         screen.appendChild(sp);
 
         requestAnimationFrame(() => {
             sp.style.opacity = '1';
-            sp.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(1.4)`;
-            setTimeout(() => { sp.style.opacity = '0'; }, 900);
+            sp.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(1.3)`;
+            setTimeout(() => { sp.style.opacity = '0'; }, 850);
         });
     }
 }
@@ -94,7 +94,7 @@ function openInvitation() {
         screen.classList.add('opened');
         document.body.classList.remove('locked');
         startGentleAutoScroll();
-    }, 1350);
+    }, 1300);
 }
 
 function startGentleAutoScroll() {
@@ -120,7 +120,8 @@ function startGentleAutoScroll() {
     }, WEDDING_CONFIG.autoScrollDelayMs);
 }
 
-['wheel', 'touchstart', 'keydown'].forEach(evt => {
+// إيقاف التمرير التلقائي فوراً عند أي لمسة أو كتابة على الموبايل
+['wheel', 'touchstart', 'touchmove', 'keydown', 'focusin'].forEach(evt => {
     window.addEventListener(evt, () => { autoScrollActive = false; }, { passive: true });
 });
 
@@ -157,13 +158,14 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* ================= 4. إرسال الرسالة للإيميل عبر FormSubmit ================= */
+/* ================= 4. التسجيل في Google Sheet + إرسال الإيميل + إغلاق الفورم ================= */
 const rsvpForm = document.getElementById('rsvpForm');
 const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
 
 rsvpForm.addEventListener('submit', async function(e) {
     e.preventDefault();
+    autoScrollActive = false;
 
     const name = document.getElementById('guestName').value.trim();
     const message = document.getElementById('guestMessage').value.trim();
@@ -171,42 +173,43 @@ rsvpForm.addEventListener('submit', async function(e) {
     if (!name || !message) return;
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'جاري إرسال تهنئتكم...';
-    formStatus.className = 'status-msg';
+    submitBtn.textContent = 'جاري إرسال وحفظ رسالتكم...';
     formStatus.style.display = 'none';
 
     try {
-        const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(WEDDING_CONFIG.recipientEmail)}`;
-        const response = await fetch(endpoint, {
+        // نستخدم text/plain لتجنب تعليق متصفحات الموبايل بسبب CORS Preflight
+        await fetch(WEDDING_CONFIG.googleScriptUrl, {
             method: 'POST',
+            mode: 'no-cors',
             headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
+                'Content-Type': 'text/plain;charset=utf-8'
             },
             body: JSON.stringify({
-                _subject: `${WEDDING_CONFIG.emailSubjectPrefix} ${name}`,
-                _template: 'table',
-                _captcha: 'false',
-                'الاسم الكريم': name,
-                'رسالة التهنئة وتأكيد الحضور': message,
-                'وقت الإرسال': new Date().toLocaleString('ar-EG')
+                name: name,
+                message: message
             })
         });
 
-        const result = await response.json();
-
-        if (response.ok && (result.success === 'true' || result.success === true)) {
-            formStatus.textContent = 'شكراً لك! وصلت تهنئتك وتأكيد حضورك للعروسين بكل حب ♥';
-            formStatus.className = 'status-msg success';
-            rsvpForm.reset();
-        } else {
-            throw new Error('Failed');
-        }
+        // إغلاق الفورم وإظهار بطاقة التأكيد بدلاً منه
+        rsvpForm.innerHTML = `
+            <div style="padding: 24px 12px; text-align: center;">
+                <div style="font-size: 2.4rem; color: #b8924a; margin-bottom: 10px;">✓</div>
+                <h3 style="font-family: 'Aref Ruqaa', serif; font-size: 1.65rem; color: #4a3525; margin-bottom: 8px;">
+                    تم إرسال الرسالة بنجاح
+                </h3>
+                <p style="font-family: 'Cairo', sans-serif; font-size: 0.98rem; color: #5c4433; line-height: 1.8; margin-bottom: 10px;">
+                    شكراً لك يا <strong>${name}</strong>، وصلت تهنئتك للعروسين بكل حب 🤍
+                </p>
+                <p style="font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #4a3525; background: rgba(184, 146, 74, 0.12); padding: 8px 14px; border-radius: 12px; display: inline-block;">
+                    نتشرف بحضورك في الموعد المحدد — الخميس ٢٤ ديسمبر ٢٠٢٦ بعد صلاة العشاء بنادي الشرطة بالزقازيق
+                </p>
+            </div>
+        `;
     } catch (err) {
-        formStatus.textContent = 'حدث خطأ بسيط أثناء الإرسال، يرجى المحاولة مرة أخرى.';
-        formStatus.className = 'status-msg error';
-    } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'إرسال';
+        formStatus.textContent = 'تعذر الاتصال بالإنترنت، يرجى المحاولة مرة أخرى.';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
     }
 });
