@@ -193,7 +193,6 @@
             </div>
         </section>
 <!--
-        
         <section class="section-block dresscode-section">
             <span class="en-tag">DRESS CODE</span>
             <h2 class="section-title-ruqaa">إطلالتكم تهمنا</h2>
@@ -240,7 +239,7 @@
                 حضوركم هو اللمسة الأجمل في ليلتنا وننتظر إطلالاتكم بكل حب 🤍
             </p>
         </section>
-    -->
+-->
         <!-- 5. الموقع والخريطة -->
         <section class="section-block location-section">
             <div class="divider-ornament">
@@ -300,12 +299,25 @@
                 <form id="rsvpForm">
                     <div class="field-group">
                         <label for="guestName">الاسم الكريم</label>
-                        <input type="text" id="guestName" name="الاسم" placeholder="اكتب اسمك هنا..." required>
+                        <input
+                            type="text"
+                            id="guestName"
+                            name="الاسم"
+                            placeholder="اكتب الاسم ثنائي على الأقل..."
+                            pattern="^\s*\S+(?:\s+\S+)+\s*$"
+                            title="يرجى إدخال الاسم ثنائي على الأقل (اسمين أو أكثر)"
+                            required
+                        >
                     </div>
 
                     <div class="field-group">
                         <label for="guestMessage">رسالتكم</label>
-                        <textarea id="guestMessage" name="الرسالة" placeholder="اكتبوا لنا كلمة من القلب وتأكيد حضوركم..." required></textarea>
+                        <textarea
+                            id="guestMessage"
+                            name="الرسالة"
+                            placeholder="اكتبوا لنا تهنئتكم وتأكيد حضوركم (كلمتين على الأقل)..."
+                            required
+                        ></textarea>
                     </div>
 
                     <button type="submit" class="submit-btn" id="submitBtn">إرسال</button>

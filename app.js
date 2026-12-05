@@ -5,6 +5,7 @@ let melodyTimer = null;
 
 function startSoftMusic() {
     try {
+        clearInterval(melodyTimer);
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!audioCtx) audioCtx = new AudioContext();
         if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -162,15 +163,46 @@ setInterval(updateCountdown, 1000);
 const rsvpForm = document.getElementById('rsvpForm');
 const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
+const guestNameInput = document.getElementById('guestName');
+const guestMessageInput = document.getElementById('guestMessage');
+
+function countWords(text) {
+    const cleaned = text.trim();
+    if (!cleaned) return 0;
+    return cleaned.split(/\s+/).length;
+}
+
+[guestNameInput, guestMessageInput].forEach(input => {
+    input.addEventListener('input', () => {
+        input.setCustomValidity('');
+        if (formStatus.classList.contains('error')) {
+            formStatus.style.display = 'none';
+        }
+    });
+});
 
 rsvpForm.addEventListener('submit', async function(e) {
     e.preventDefault();
     autoScrollActive = false;
 
-    const name = document.getElementById('guestName').value.trim();
-    const message = document.getElementById('guestMessage').value.trim();
+    const name = guestNameInput.value.trim();
+    const message = guestMessageInput.value.trim();
 
-    if (!name || !message) return;
+    if (countWords(name) < 2) {
+        formStatus.textContent = 'يرجى إدخال الاسم ثنائي على الأقل (اسمين أو أكثر).';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
+        guestNameInput.focus();
+        return;
+    }
+
+    if (countWords(message) < 2) {
+        formStatus.textContent = 'يرجى كتابة رسالة لا تقل عن كلمتين.';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
+        guestMessageInput.focus();
+        return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'جاري إرسال وحفظ رسالتكم...';
