@@ -1,6 +1,6 @@
 const WEDDING_CONFIG = {
     // رابط Google Apps Script Web App
-    googleScriptUrl: "https://script.google.com/macros/s/AKfycbxvyVgWDLTbspCIEbdA0_Pn9vT60Y1zetwk1IKuzVNfyclbkS0j4dKQwS0K506qf2MY/exec",
+    googleScriptUrl: "https://script.google.com/macros/s/AKfycbz-N7CHUEXK7miyNf-ofBECIrlXGKCGYjZCBuAg82Xo49k0AXwS_RCfK90vdbq2tKiB/exec",
 
     // موعد الفرح للعد التنازلي
     weddingDateISO: "December 24, 2026 19:30:00",
